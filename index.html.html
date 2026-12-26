@@ -1,0 +1,1173 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="RM TV — Rəqəmsal Media Platforması">
+<title>RM TV | Rəqəmsal Media Platforması</title>
+<style>
+
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #f3f6fa;
+      color: #172b45;
+      font-family: Arial, sans-serif;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .topbar {
+      background: #10233f;
+      color: white;
+      padding: 9px 5%;
+      font-size: 12px;
+    }
+
+    .header {
+      background: white;
+      padding: 14px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 32px;
+      font-weight: 900;
+      color: #1769c2;
+      letter-spacing: -2px;
+    }
+
+    .logo span {
+      color: #10233f;
+    }
+
+    .tagline {
+      color: #7b899a;
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    .nav {
+      background: #15375f;
+      color: white;
+      padding: 15px 5%;
+      display: flex;
+      overflow-x: auto;
+      white-space: nowrap;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .nav a { margin-right: 22px; }
+
+    .nav a:hover {
+      color: #7fc2ff;
+    }
+
+    .breaking {
+      background: white;
+      padding: 14px 5%;
+      border-bottom: 1px solid #e5eaf0;
+      font-size: 13px;
+    }
+
+    .breaking strong {
+      color: #fff;
+      background: #1769c2;
+      padding: 7px 11px;
+      border-radius: 4px;
+      margin-right: 10px;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 30px auto;
+    }
+
+    .section-title {
+      font-size: 21px;
+      font-weight: 800;
+      border-left: 4px solid #1976d2;
+      padding-left: 12px;
+      margin-bottom: 22px;
+    }
+
+    .hero {
+      background: linear-gradient(120deg, #12345b, #2679c9);
+      color: white;
+      border-radius: 12px;
+      padding: 38px;
+      margin-bottom: 32px;
+    }
+
+    .hero small {
+      color: #a9d5ff;
+      font-weight: bold;
+    }
+
+    .hero h1 {
+      font-size: 30px;
+      max-width: 650px;
+      line-height: 1.35;
+    }
+
+    .hero p {
+      color: #d8eaff;
+      font-size: 14px;
+    }
+
+    .blog-posts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .post-outer {
+      background: white;
+      border: 1px solid #e7edf4;
+      border-radius: 10px;
+      padding: 20px;
+      overflow: hidden;
+      box-shadow: 0 3px 12px rgba(20,50,80,.04);
+    }
+
+    .post-title {
+      font-size: 19px;
+      line-height: 1.4;
+      color: #17395f;
+    }
+
+    .post-body {
+      font-size: 14px;
+      line-height: 1.8;
+      color: #53657a;
+    }
+
+    .post-body img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    .post-footer {
+      color: #8290a1;
+      font-size: 12px;
+    }
+
+    .footer {
+      background: #10233f;
+      color: white;
+      padding: 35px 5%;
+      margin-top: 50px;
+      text-align: center;
+    }
+
+    .footer p {
+      color: #b6c8dd;
+      font-size: 13px;
+    }
+
+    .footer-links {
+      margin: 18px auto 14px;
+      text-align: center;
+      font-size: 13.5px;
+      line-height: 2.1;
+      font-style: normal;
+      font-weight: 400;
+    }
+
+    .footer-links .footer-link-row {
+      display: block;
+      margin: 0;
+      padding: 0;
+      font-style: normal;
+    }
+
+    .footer-links a {
+      color: #d7e3f1;
+      display: inline;
+      font-size: 13.5px;
+      line-height: 2.1;
+      font-style: normal;
+      font-weight: 400;
+      text-decoration: none;
+      padding: 3px 2px;
+    }
+
+    .footer-links .footer-separator {
+      color: #8298b2;
+      padding: 0 5px;
+      font-style: normal;
+    }
+
+
+    /* RM TV xəbər kartları */
+    #rmtv-news-feed {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    /* Məqalə səhifəsində xəbər tam enə yayılsın */
+    .main .blog-posts {
+      display: block;
+    }
+
+    .rmtv-card {
+      background: #fff;
+      border: 1px solid #e7edf4;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 3px 12px rgba(20,50,80,.05);
+    }
+
+    .rmtv-card-image {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #e8eef5;
+    }
+
+    .rmtv-card-image img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .rmtv-card-content {
+      padding: 16px;
+    }
+
+    .rmtv-card .post-title {
+      margin: 0 0 12px;
+      font-size: 18px;
+      line-height: 1.4;
+    }
+
+    .rmtv-card-meta {
+      color: #8290a1;
+      font-size: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .rmtv-reactions {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: stretch;
+      gap: 8px;
+      padding: 16px 0;
+      margin-top: 18px;
+      border-top: 1px solid #e7edf4;
+    }
+    .rmtv-reactions > button,
+    .rmtv-reactions > a { width:100%; min-width:0; min-height:42px; box-sizing:border-box; white-space:nowrap; padding:9px 5px; gap:5px; font-size:clamp(11px, 3.15vw, 14px); }
+    .rmtv-reactions > .rmtv-report { grid-column:1; }
+    .rmtv-reactions > button svg,
+    .rmtv-reactions > a svg { width:17px; height:17px; flex:0 0 17px; }
+
+    .rmtv-reactions button,
+    .rmtv-reactions a,
+    .rmtv-card-actions button,
+    .rmtv-card-actions a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 1px solid #d7e1ec;
+      border-radius: 8px;
+      background: #f7faff;
+      color: #17395f;
+      padding: 9px 13px;
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: box-shadow .2s ease, border-color .2s ease, transform .2s ease;
+    }
+    .rmtv-reactions svg, .rmtv-card-actions svg {
+      width: 19px; height: 19px; flex: 0 0 19px;
+      fill: none; stroke: currentColor; stroke-width: 1.9;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+    .rmtv-like { color: #079bd5 !important; }
+    .rmtv-share { color: #00a99b !important; }
+    .rmtv-report { color: #e88719 !important; }
+    .rmtv-like:hover, .rmtv-like.is-selected { border-color:#16bfff !important; box-shadow:0 0 8px rgba(22,191,255,.38), 0 0 17px rgba(22,191,255,.16); }
+    .rmtv-share:hover { border-color:#20cdbd !important; box-shadow:0 0 8px rgba(32,205,189,.38); }
+    .rmtv-report:hover { border-color:#ff9b35 !important; box-shadow:0 0 8px rgba(255,155,53,.38); }
+
+    .rmtv-report-choice-overlay { position:fixed; inset:0; z-index:999999; display:flex; align-items:center; justify-content:center; padding:20px; background:rgba(8,18,35,.48); }
+    .rmtv-report-choice { position:relative; width:min(100%,330px); box-sizing:border-box; padding:24px 20px 20px; border:1px solid #dce7f5; border-radius:18px; background:#fff; box-shadow:0 18px 55px rgba(0,20,55,.25); text-align:center; font-family:inherit; }
+    .rmtv-report-choice-close { position:absolute; top:9px; right:12px; border:0; background:transparent; color:#738198; font-size:28px; line-height:1; cursor:pointer; }
+    .rmtv-report-choice-icon { display:flex; align-items:center; justify-content:center; width:42px; height:42px; margin:0 auto 12px; border-radius:50%; background:#fff3e2; color:#e88719; font-size:25px; font-weight:800; }
+    .rmtv-report-choice h3 { margin:0 12px 7px; color:#18385f; font-size:19px; line-height:1.35; }
+    .rmtv-report-choice p { margin:0 0 18px; color:#7b8798; font-size:14px; }
+    .rmtv-report-choice-option { display:block; width:100%; margin:9px 0 0; padding:13px 16px; border:1px solid #dbe6f2; border-radius:12px; background:#f6f9fd; color:#18385f; font-family:inherit; font-size:16px; font-weight:700; cursor:pointer; }
+    .rmtv-report-choice-whatsapp { border-color:#b9e8ce; background:#effbf4; color:#16834b; }
+    .rmtv-report-choice-gmail { border-color:#f1c9c9; background:#fff5f5; color:#c34444; }
+
+    .rmtv-reactions button.is-selected { background:#fff; font-weight:bold; }
+
+    .rmtv-live-screen {
+      width: 100%; max-width: 1200px; margin: 24px auto; padding: 18px;
+      background: linear-gradient(135deg,#102744,#1d5d99); border-radius: 16px;
+      box-shadow: 0 8px 28px rgba(10,40,75,.16);
+    }
+    .rmtv-live-screen-head { display:flex; justify-content:space-between; align-items:center; color:#fff; margin-bottom:14px; font-weight:700; }
+    .rmtv-live-brand { display:flex; align-items:center; gap:10px; }
+    .rmtv-live-logo { display:inline-flex; align-items:center; justify-content:center; width:42px; height:36px; border:1px solid rgba(255,255,255,.65); border-radius:7px; color:#fff; font-size:22px; font-weight:900; letter-spacing:-1px; text-shadow:0 0 9px rgba(70,190,255,.8); }
+    .rmtv-live-brand-name { color:#fff; font-size:16px; letter-spacing:.5px; }
+    .rmtv-live-badge { display:inline-flex; align-items:center; gap:7px; background:#d62839; color:#fff; border-radius:20px; padding:6px 12px; font-size:12px; letter-spacing:.5px; }
+    .rmtv-live-dot { width:7px; height:7px; display:inline-block; border-radius:50%; background:#fff; box-shadow:0 0 8px #fff; }
+    .rmtv-live-monitor { position:relative; width:100%; aspect-ratio:16 / 9; min-height:210px; background:#071321; border:1px solid rgba(255,255,255,.18); border-radius:12px; overflow:hidden; display:flex; align-items:center; justify-content:center; color:#8fa9c6; }
+    .rmtv-live-monitor-inner { position:absolute; top:0; left:0; width:100%; height:100%; }
+    .rmtv-card-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; padding-top:12px; border-top:1px solid #e7edf4; }
+    .rmtv-card-actions button { border:1px solid #d7e1ec; border-radius:8px; background:#f5f9fd; color:#17395f; padding:7px 10px; font:inherit; font-size:13px; cursor:pointer; }
+    .rmtv-card-actions button.is-selected { background:#dceeff; border-color:#1769c2; }
+    .rmtv-card-actions a { color:#17395f; text-decoration:none; border:1px solid #d7e1ec; border-radius:8px; background:#f5f9fd; padding:7px 10px; font-size:13px; }
+    .rmtv-ad-display {
+      grid-column: 1 / -1;
+      position: relative;
+      display: block;
+      width: 78%;
+      max-width: 620px;
+      min-width: 0;
+      margin: 14px auto;
+      overflow: hidden;
+      border-radius: 9px;
+      line-height: 0;
+      text-align: center;
+    }
+    .rmtv-ad-display .rmtv-ad-label {
+      position: absolute;
+      top: 6px;
+      left: 7px;
+      z-index: 2;
+      padding: 3px 6px;
+      border-radius: 4px;
+      background: rgba(255,255,255,.9);
+      color: #34445a;
+      font: 600 9px/1.2 Arial, sans-serif;
+      letter-spacing: .5px;
+    }
+    .rmtv-ad-display .widget, .rmtv-ad-display .widget-content { margin: 0; padding: 0; }
+    .rmtv-ad-display img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto;
+      object-fit: contain;
+    }
+    .rmtv-ad-config { display: none !important; }
+    body#layout .rmtv-ad-config { display: block !important; }
+    @media (max-width: 650px) {
+      .rmtv-ad-display { width: 90%; max-width: 440px; }
+    }
+
+    @media (min-width: 651px) and (max-width: 1050px) {
+      #rmtv-news-feed {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+    }
+
+    @media(max-width:650px) {
+      .header {
+        padding: 12px 5%;
+      }
+
+      .logo {
+        font-size: 27px;
+      }
+
+      .container {
+        width: 92%;
+      }
+
+      .hero {
+        padding: 24px;
+      }
+
+      .hero h1 {
+        font-size: 23px;
+      }
+
+      #rmtv-news-feed {
+        grid-template-columns: 1fr !important;
+        gap: 18px;
+      }
+
+      .post-title {
+        font-size: 17px;
+      }
+    }
+
+
+    /* RM TV düzəlişi: mobil məqalə mətninin kəsilməsinin qarşısını al */
+    .post-body.entry-content {
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      height: auto !important;
+      max-height: none !important;
+      overflow: visible !important;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+    .post-outer, .date-outer, .date-posts, .post {
+      height: auto !important;
+      max-height: none !important;
+      overflow: visible !important;
+    }
+    .post-body.entry-content p { margin: 0 0 1.1em; }
+    .post-body.entry-content img { max-width: 100% !important; height: auto !important; }
+    .rmtv-live-screen { box-sizing: border-box; }
+    .rmtv-live-monitor { min-height: 210px; }
+
+    .rmtv-article-fallback {
+      background: #fff;
+      border: 1px solid #e4ebf3;
+      border-radius: 14px;
+      padding: 24px;
+      margin: 28px 0;
+      box-shadow: 0 8px 24px rgba(16,35,63,.06);
+      overflow-wrap: anywhere;
+    }
+    .rmtv-article-fallback h1 {
+      color: #17395f;
+      font-size: clamp(24px, 4vw, 34px);
+      line-height: 1.3;
+      margin: 0 0 14px;
+    }
+    .rmtv-article-fallback .rmtv-article-date {
+      color: #8290a1;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+    .rmtv-article-fallback .rmtv-article-content {
+      color: #263b53;
+      font-size: 17px;
+      line-height: 1.85;
+    }
+    .rmtv-article-fallback .rmtv-article-content img {
+      max-width: 100% !important;
+      height: auto !important;
+      display: block;
+      margin: 18px auto;
+      border-radius: 10px;
+    }
+    .rmtv-article-fallback .rmtv-article-content iframe,
+    .rmtv-article-fallback .rmtv-article-content video {
+      max-width: 100%;
+    }
+    @media (max-width: 700px) {
+      .rmtv-article-fallback { padding: 17px; margin: 18px 0; }
+      .rmtv-article-fallback .rmtv-article-content { font-size: 16px; }
+    }
+
+    .rmtv-category-tag {
+      display: inline-flex;
+      flex: 0 0 auto;
+      align-items: center;
+      white-space: nowrap;
+      max-width: 128px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-left: 5px;
+      padding: 3px 8px;
+      border-radius: 20px;
+      background: #eaf5ff;
+      color: #1766a5;
+      border: 1px solid #d4eaff;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.4;
+      vertical-align: middle;
+    }
+    .rmtv-category-tag.rmtv-category-more { max-width: none; }
+    .rmtv-article-category { margin: 0; }
+    .rmtv-category-list { display: inline-flex; flex: 0 1 auto; min-width: 0; max-width: 100%; overflow: hidden; flex-wrap: nowrap; align-items: center; gap: 5px; vertical-align: middle; }
+    .rmtv-article-category-list { margin: 0; flex: 0 1 auto; min-width: 0; overflow: hidden; }
+    /* Məqalə başlığının altında tarix və kateqoriyalar bir sətirdə */
+    .rmtv-article-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-width: 0; margin: 0 0 14px; }
+    .rmtv-article-meta .rmtv-article-date { margin: 0; flex: 0 1 auto; white-space: nowrap; }
+    .rmtv-article-meta .rmtv-category-tag { margin: 0; white-space: nowrap; }
+    @media (max-width: 420px) {
+      .rmtv-article-meta { gap: 6px; }
+      .rmtv-article-meta .rmtv-article-date { font-size: 12px; }
+      .rmtv-article-meta .rmtv-category-tag { font-size: 9px; padding: 2px 6px; }
+    }
+    /* Əsl Blogger postunda da label-lər tarix sətrinin sağında */
+    .post-footer-line-1.rmtv-meta-inline { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: nowrap; }
+    .post-footer-line-1.rmtv-meta-inline .post-timestamp { display: inline-flex; align-items: center; white-space: nowrap; margin: 0; }
+    .post-footer-line-1.rmtv-meta-inline .post-labels { display: inline-flex; align-items: center; flex-wrap: nowrap; gap: 5px; min-width: 0; max-width: 58%; overflow: hidden; margin: 0 0 0 auto; }
+    .post-footer-line-1.rmtv-meta-inline .post-labels a { flex: 0 1 auto; min-width: 0; max-width: 118px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .post-footer-line-2.rmtv-labels-empty { display: none !important; }
+
+    /* RM TV article recommendations: separated white area + glass bubbles */
+    .rmtv-recommendations {
+      display: none;
+      position: relative;
+      width: 100%;
+      margin: 76px 0 0;
+      padding: 34px clamp(16px, 4vw, 48px) 30px;
+      background: #ffffff;
+      border-top: 1px solid #e7edf5;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .rmtv-recommendations::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #42cfff 18%, #167bff 50%, #42cfff 82%, transparent);
+      box-shadow: 0 0 12px rgba(35, 174, 255, .65);
+      z-index: -1;
+    }
+    .rmtv-recommendations h2 {
+      margin: 0 0 26px;
+      color: #10233f;
+      font-size: clamp(25px, 4vw, 38px);
+      font-weight: 850;
+      letter-spacing: .2px;
+    }
+    .rmtv-recommendation-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+      gap: 22px;
+    }
+    .rmtv-recommendation-card {
+      min-width: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(28, 164, 255, .82);
+      border-radius: 24px;
+      background: rgba(239, 249, 255, .56);
+      box-shadow: 0 0 0 1px rgba(62, 190, 255, .12), 0 0 17px rgba(28, 164, 255, .16), inset 0 0 18px rgba(255,255,255,.8);
+      backdrop-filter: blur(13px);
+      -webkit-backdrop-filter: blur(13px);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .rmtv-recommendation-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 0 1px rgba(62, 190, 255, .2), 0 0 24px rgba(28, 164, 255, .28);
+    }
+    .rmtv-recommendation-card a { display: block; color: #10233f; }
+    .rmtv-recommendation-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      background: #eaf4fc;
+    }
+    .rmtv-recommendation-card h3 {
+      margin: 0;
+      padding: 17px 18px 20px;
+      color: #10233f;
+      font-size: clamp(17px, 2vw, 21px);
+      line-height: 1.35;
+      font-weight: 750;
+    }
+    .rmtv-recommendation-card.no-image h3 { padding-top: 22px; }
+    .rmtv-recommendation-bottom-line {
+      height: 3px;
+      width: 100%;
+      margin: 34px 0 0;
+      background: linear-gradient(90deg, #0b5ed7, #43d8ff, #ffffff, #43d8ff, #0b5ed7);
+      box-shadow: 0 0 10px rgba(30, 164, 255, .85), 0 0 22px rgba(30, 164, 255, .35);
+      border-radius: 10px;
+    }
+    .rmtv-recommendation-empty { color: #62758b; font-size: 15px; }
+    @media (max-width: 600px) {
+      .rmtv-recommendations { margin-top: 58px; padding: 28px 16px 24px; }
+      .rmtv-recommendation-list { grid-template-columns: 1fr; gap: 18px; }
+      .rmtv-recommendation-card { border-radius: 21px; }
+    }
+
+  
+    /* RM TV — slim liquid neon glass audio player */
+    .rmtv-audio-source { display:none !important; }
+    .rmtv-audio-player {
+      position:relative; isolation:isolate; display:flex; align-items:center;
+      gap:9px; width:100%; min-width:0; min-height:48px;
+      margin:0 0 17px; padding:5px 11px; overflow:hidden;
+      border:1px solid rgba(105,166,255,.82); border-radius:999px;
+      color:#f5f8ff;
+      background:linear-gradient(110deg,rgba(3,12,34,.98),rgba(8,30,76,.96) 48%,rgba(3,13,38,.98));
+      box-shadow:0 0 8px rgba(43,119,255,.34),0 0 19px rgba(37,112,255,.18),inset 0 1px 0 rgba(255,255,255,.2),inset 0 -2px 8px rgba(72,137,255,.16);
+      font-family:Arial,sans-serif;
+    }
+    .rmtv-audio-player::before {
+      content:'';position:absolute;inset:0;z-index:-2;border-radius:inherit;pointer-events:none;
+      background:linear-gradient(105deg,transparent 5%,rgba(71,132,255,.14) 35%,rgba(64,188,255,.19) 55%,transparent 84%);
+      background-size:220% 100%;animation:rmtv-glass-sheen 7s ease-in-out infinite;
+    }
+    @keyframes rmtv-glass-sheen { 0%,100%{background-position:100% 0;opacity:.55} 50%{background-position:0 0;opacity:1} }
+    .rmtv-audio-waves {
+      position:absolute;z-index:1;inset:0 8% 0 10%;overflow:hidden;opacity:.98;pointer-events:none;
+      -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+      mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+    }
+    .rmtv-audio-wave-svg { display:block;width:100%;height:100%;overflow:hidden; }
+    .rmtv-audio-wave-path {
+      transform-box:fill-box;transform-origin:center;stroke:none;
+      animation:rmtv-liquid-flow 3.8s ease-in-out infinite alternate;
+      filter:blur(4.8px);
+    }
+    .rmtv-audio-wave-path.wave-two { animation-duration:3.8s;animation-delay:-1.9s;opacity:.72; }
+    .rmtv-audio-wave-path.wave-three { animation-duration:3.8s;animation-delay:-.9s;opacity:.58; }
+    @keyframes rmtv-liquid-flow {
+      0%{transform:translateX(-1.5%) translateY(3px) scaleY(.88)}
+      50%{transform:translateX(0%) translateY(-4px) scaleY(1.16)}
+      100%{transform:translateX(1.5%) translateY(2px) scaleY(.92)}
+    }
+    .rmtv-audio-play {
+      position:relative;z-index:2;flex:0 0 34px;width:34px;height:34px;
+      display:inline-flex;align-items:center;justify-content:center;
+      border:1px solid rgba(151,199,255,.86);border-radius:50%;color:#fff;
+      background:linear-gradient(145deg,rgba(76,132,222,.5),rgba(20,54,116,.52));
+      font-size:14px;font-weight:700;cursor:pointer;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 0 10px rgba(55,130,255,.42);
+      backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+      transition:transform .35s ease,background .45s ease,box-shadow .5s ease;
+    }
+    .rmtv-audio-play:hover { transform:scale(1.05);background:rgba(69,126,222,.62);box-shadow:0 0 15px rgba(76,161,255,.55); }
+    .rmtv-audio-main { position:relative;z-index:2;flex:1;min-width:0; }
+    .rmtv-audio-heading {
+      display:flex;align-items:center;gap:6px;margin:0 0 3px;
+      color:rgba(245,249,255,.98);font-size:8px;font-weight:700;
+      letter-spacing:1.15px;text-transform:uppercase;line-height:1.1;
+    }
+    .rmtv-audio-live-dot { width:5px;height:5px;flex:0 0 5px;border-radius:50%;background:#75dcff;box-shadow:0 0 7px #48caff,0 0 13px rgba(54,164,255,.8); }
+    .rmtv-audio-track-row { display:flex;align-items:center;gap:7px; }
+    .rmtv-audio-time { flex:0 0 auto;color:rgba(239,246,255,.96);font-size:9px;font-variant-numeric:tabular-nums;white-space:nowrap; }
+    .rmtv-audio-seek {
+      -webkit-appearance:none;appearance:none;
+      position:relative;z-index:3;flex:1;min-width:0;width:100%;height:10px;margin:0;
+      border:0;border-radius:10px;outline:none;cursor:pointer;accent-color:#22cfff;
+      background:linear-gradient(90deg,#20dcff 0%,#20dcff 0%,rgba(28,112,220,.92) 0%,rgba(28,112,220,.92) 100%) !important;
+    }
+    .rmtv-audio-seek::-webkit-slider-runnable-track { height:3px;border-radius:10px;background:transparent !important; }
+    .rmtv-audio-seek::-moz-range-track { height:3px;border:0;border-radius:10px;background:transparent !important; }
+    .rmtv-audio-seek::-moz-range-progress { height:3px;border-radius:10px;background:transparent !important; }
+    .rmtv-audio-seek::-webkit-slider-thumb { -webkit-appearance:none;appearance:none;width:10px;height:10px;margin-top:-3.5px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 7px rgba(255,255,255,.7); }
+    .rmtv-audio-seek::-moz-range-thumb { width:10px;height:10px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 7px rgba(255,255,255,.7); }
+    .rmtv-audio-volume,.rmtv-audio-speed {
+      position:relative;z-index:3;flex:0 0 27px;width:27px;min-width:27px;height:29px;
+      display:inline-flex;align-items:center;justify-content:center;
+      border:0;border-left:1px solid rgba(196,219,255,.28);border-radius:0;
+      padding:0 0 0 7px;color:#f0f7ff;background:transparent;cursor:pointer;
+      transition:color .35s ease,opacity .35s ease;
+    }
+    .rmtv-audio-volume svg { display:block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round; }
+    .rmtv-audio-speed { flex-basis:31px;width:31px;min-width:31px;padding-left:6px;font-size:10px;font-weight:700;font-variant-numeric:tabular-nums; }
+    .rmtv-audio-volume:hover,.rmtv-audio-speed:hover { color:#8edfff; }
+    .rmtv-audio-player.is-playing { border-color:rgba(130,190,255,.98);box-shadow:0 0 11px rgba(48,126,255,.42),0 0 23px rgba(39,112,255,.22),inset 0 1px 0 rgba(255,255,255,.22); }
+    .rmtv-audio-player.is-playing .rmtv-audio-waves { filter:drop-shadow(0 0 5px rgba(70,151,255,.72)) drop-shadow(0 0 11px rgba(48,104,255,.48)); }
+    .rmtv-audio-player.is-playing .rmtv-audio-live-dot { animation:rmtv-audio-pulse 1.3s ease-in-out infinite; }
+    @keyframes rmtv-audio-pulse { 50%{opacity:.48;box-shadow:0 0 3px #72cfff} }
+    @media (prefers-reduced-motion:reduce) { .rmtv-audio-wave-path,.rmtv-audio-live-dot,.rmtv-audio-player::before{animation:none!important} }
+    @media (max-width:480px) {
+      .rmtv-audio-player { min-height:44px;gap:6px;padding:4px 8px;margin-bottom:15px; }
+      .rmtv-audio-play { flex-basis:31px;width:31px;height:31px;font-size:13px; }
+      .rmtv-audio-heading { font-size:7px;margin-bottom:3px;letter-spacing:.9px; }
+      .rmtv-audio-track-row { gap:5px; }
+      .rmtv-audio-time { font-size:8px; }
+      .rmtv-audio-volume { flex-basis:23px;width:23px;min-width:23px;padding-left:5px; }
+      .rmtv-audio-volume svg { width:17px;height:17px; }
+      .rmtv-audio-speed { flex-basis:28px;width:28px;min-width:28px;padding-left:4px;font-size:9px; }
+    }
+
+
+    /* Yığcam xəbər lenti — mövcud RM TV görünüşü qorunur */
+    .breaking {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      min-height: 42px;
+      padding: 5px 4%;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .breaking strong {
+      flex: 0 0 auto;
+      margin-right: 11px;
+      padding: 6px 9px;
+      font-size: 12px;
+    }
+    .rmtv-ticker-window {
+      display: block;
+      position: relative;
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 29px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .rmtv-ticker-track {
+      position: absolute;
+      left: 0;
+      top: 0;
+      display: inline-block;
+      width: max-content;
+      max-width: none;
+      white-space: nowrap;
+      will-change: transform;
+      transform: translateX(100%);
+    }
+    .rmtv-ticker-track a,
+    .rmtv-ticker-track span {
+      display: inline-block;
+      color: #17395f;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 900;
+      line-height: 29px;
+      text-decoration: none;
+      text-shadow:0 1px 3px rgba(170,205,235,.22), 0 0 7px rgba(205,229,248,.20);
+    }
+    .rmtv-ticker-track .rmtv-ticker-item {
+      position:relative;
+      isolation:isolate;
+    }
+    /* Ağ-mavi, yumşaq bulud: hər başlığın arxasında onunla birlikdə hərəkət edir. */
+    .rmtv-ticker-track .rmtv-ticker-item:before {
+      content:"";
+      position:absolute;
+      z-index:-1;
+      left:-13px;
+      right:-13px;
+      top:-3px;
+      bottom:-3px;
+      border-radius:50%;
+      background:radial-gradient(ellipse at center, rgba(235,247,255,.72) 0%, rgba(220,239,253,.48) 48%, rgba(211,233,251,0) 82%);
+      filter:blur(12px);
+      pointer-events:none;
+    }
+    /* Xəbər başlıqları arasında sakit, mətnlə eyni rəngdə nöqtə ayırıcı. */
+    .rmtv-ticker-track .rmtv-ticker-item:not(:last-child):after {
+      content:none !important;
+    }
+    .rmtv-ticker-track a:hover { color: #1769c2; }
+    .rmtv-ticker-empty { display: none; }
+    /* Kiçik, üfüqi sürət paneli: lentin altına və sağ kənara bitişikdir. */
+    .rmtv-ticker-toolbar {
+      box-sizing:border-box; width:132px; height:30px; margin:0 3% 0 auto;
+      display:flex; align-items:center; justify-content:space-between; gap:5px;
+      padding:2px 5px; background:#1d66ad; color:#fff;
+      border:1px solid #15558f; border-top:0; border-radius:0 0 9px 9px;
+      box-shadow:0 1px 3px rgba(20,55,90,.12);
+      position:relative; z-index:2;
+    }
+    .rmtv-ticker-toolbar-title { display:none; }
+    .rmtv-ticker-toolbar span#rmtvTickerSpeedValue {
+      min-width:31px; text-align:center; font-size:11px; font-weight:800;
+      color:#fff; font-variant-numeric:tabular-nums;
+    }
+    .rmtv-ticker-toolbar button {
+      box-sizing:border-box; flex:0 0 34px; width:34px; height:25px;
+      padding:0; border:1px solid rgba(255,255,255,.75); border-radius:7px;
+      background:#fff; color:#155b9c; font-family:Arial,sans-serif;
+      font-size:19px; line-height:21px; font-weight:800; cursor:pointer;
+      touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+      user-select:none; -webkit-user-select:none;
+    }
+    .rmtv-ticker-toolbar button:active { background:#d9ebff; }
+    .rmtv-ticker-window { touch-action:pan-y; user-select:none; -webkit-user-select:none; }
+    .rmtv-ticker-track { white-space:nowrap; will-change:transform; }
+    .rmtv-ticker-track span { display:inline-block; white-space:nowrap; }
+    .rmtv-ticker-manual-config { display:none !important; }
+    body#layout .rmtv-ticker-manual-config { display:block !important; }
+    @media (max-width:650px) {
+      .breaking { min-height:40px; padding:4px 3%; }
+      .breaking strong { margin-right:8px; padding:5px 8px; font-size:11px; }
+      .rmtv-ticker-window { height:27px; }
+      .rmtv-ticker-track a,
+      .rmtv-ticker-track span { font-size:13px; line-height:27px; }
+      .rmtv-ticker-toolbar { width:132px; height:30px; margin-right:3%; gap:5px; }
+      .rmtv-ticker-toolbar button { flex-basis:34px; width:34px; height:25px; font-size:19px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .rmtv-ticker-track { transition: none !important; }
+    }
+
+
+    /* V11: sürət paneli lentin alt kənarına bitişikdir; başlıq onunla eyni sıradadır */
+    .breaking {
+      min-height:36px !important; height:36px !important;
+      box-sizing:border-box !important; padding:3px 4% !important; margin:0 !important;
+    }
+    .rmtv-ticker-window { height:29px !important; }
+    .rmtv-ticker-track span {
+      font-size:15px !important; line-height:29px !important;
+      font-weight:800 !important; letter-spacing:.05px;
+    }
+    .section-heading-row {
+      display:flex !important; align-items:center !important;
+      justify-content:space-between !important; gap:14px !important;
+      width:100%; margin:0 3% 20px 4% !important;
+    }
+    .section-heading-row .section-title {
+      flex:1 1 auto; min-width:0; margin:12px 0 0 !important;
+      padding-top:0 !important; padding-bottom:0 !important;
+      font-size:30px !important; line-height:1.12 !important;
+    }
+    .section-heading-row .rmtv-ticker-toolbar {
+      flex:0 0 132px; width:132px !important;
+      height:28px !important; min-height:28px !important;
+      margin:0 3% 0 auto !important; padding:1px 5px !important;
+      border-radius:0 0 9px 9px !important;
+      border-top:0 !important; align-self:flex-start !important;
+      position:relative !important; transform:none !important;
+    }
+    .section-heading-row .rmtv-ticker-toolbar button {
+      height:23px !important; min-height:23px !important;
+      width:34px !important; flex-basis:34px !important; font-size:19px !important;
+    }
+    .container { margin-top:0 !important; }
+    @media (max-width:650px) {
+      .breaking { height:36px !important; min-height:36px !important; padding:3px 3% !important; }
+      .rmtv-ticker-track span { font-size:14px !important; line-height:29px !important; }
+      .section-heading-row { align-items:center !important; gap:8px !important; margin:0 2% 16px 3% !important; }
+      .section-heading-row .section-title { font-size:24px !important; line-height:1.12 !important; padding-left:10px !important; margin-top:12px !important; }
+      .section-heading-row .rmtv-ticker-toolbar {
+        flex-basis:126px; width:126px !important; height:28px !important;
+        min-height:28px !important; margin-right:2% !important;
+      }
+      .container { margin-top:0 !important; }
+    }
+
+
+    /* RMTV: rəqəmsal dünya xəritəsi — yalnız xəbər lentinin mətn pəncərəsinin arxasında */
+    .rmtv-ticker-window {
+      isolation:isolate !important;
+      overflow:hidden !important;
+      background:linear-gradient(105deg,#061b45 0%,#0b3478 48%,#071d4b 100%) !important;
+      border-radius:2px;
+    }
+    .rmtv-ticker-window:before {
+      content:"";
+      position:absolute;
+      inset:-12px;
+      z-index:0;
+      pointer-events:none;
+      opacity:.82;
+      background-image:
+        radial-gradient(circle at 18% 35%,rgba(76,166,255,.42) 0 1px,transparent 2px),
+        radial-gradient(circle at 72% 62%,rgba(125,203,255,.5) 0 1px,transparent 2px),
+        repeating-linear-gradient(0deg,rgba(111,185,255,.12) 0 1px,transparent 1px 17px),
+        repeating-linear-gradient(90deg,rgba(111,185,255,.10) 0 1px,transparent 1px 25px),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 150'%3E%3Cg fill='none' stroke='%2378bfff' stroke-width='1.25' opacity='.72'%3E%3Cpath d='M35 35l22-15 31 4 12 16 27 5 8 20-20 9-9 20-25-3-8-19-21-6-17-17zM150 91l19-12 25 8 14 19-8 23-18 7-17-19zM290 30l24-13 27 7 10 17 28 3 12 16-18 12-8 23-23 8-17-13-21 4-16-22-19-8zM405 83l24-14 25 8 15 21-12 19-26 8-22-17zM520 25l18-12 31 6 14 17-8 15-27 1-15-10zM585 72l25-19 35 5 17 17-12 23-28 5-21-13zM700 35l28-18 39 7 18 19-13 18-34-2-16 15-24-12zM790 91l18-12 24 7 8 17-18 13-23-6z'/%3E%3C/g%3E%3Cg stroke='%23a8dcff' stroke-width='.8' opacity='.5'%3E%3Cpath d='M0 75H900M450 0V150M80 0l740 150M180 150L720 0'/%3E%3C/g%3E%3Cg fill='%23b9e5ff'%3E%3Ccircle cx='95' cy='48' r='2'/%3E%3Ccircle cx='312' cy='53' r='2'/%3E%3Ccircle cx='612' cy='82' r='2'/%3E%3Ccircle cx='748' cy='42' r='2'/%3E%3C/g%3E%3C/svg%3E");
+      background-repeat:repeat,repeat,repeat,repeat,repeat-x;
+      background-size:180px 90px,230px 110px,100% 100%,100% 100%,900px 100%;
+      background-position:0 0,40px 10px,0 0,0 0,0 0;
+      animation:rmtvDigitalMapDrift 24s linear infinite;
+    }
+    .rmtv-ticker-window:after {
+      content:"";
+      position:absolute;
+      z-index:1;
+      top:-20%; bottom:-20%; left:-35%; width:24%;
+      pointer-events:none;
+      background:linear-gradient(90deg,transparent,rgba(115,196,255,.13),rgba(205,237,255,.24),rgba(115,196,255,.13),transparent);
+      filter:blur(5px);
+      transform:skewX(-18deg);
+      animation:rmtvDigitalScan 8s ease-in-out infinite;
+    }
+    .rmtv-ticker-track { z-index:2 !important; }
+    .rmtv-ticker-track .rmtv-ticker-item:before { content:none !important; }
+    .rmtv-ticker-track a,
+    .rmtv-ticker-track span:not(.rmtv-ticker-empty) {
+      color:#f3f9ff !important;
+      text-shadow:0 1px 3px rgba(0,12,35,.95),0 0 8px rgba(95,177,255,.62) !important;
+    }
+    @keyframes rmtvDigitalMapDrift {
+      0% { background-position:0 0,40px 10px,0 0,0 0,0 0; }
+      100% { background-position:180px 0,-190px 10px,0 0,0 0,-900px 0; }
+    }
+    @keyframes rmtvDigitalScan {
+      0%,12% { left:-35%; opacity:0; }
+      22% { opacity:.8; }
+      72% { opacity:.8; }
+      88%,100% { left:115%; opacity:0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .rmtv-ticker-window:before,
+      .rmtv-ticker-window:after { animation:none !important; }
+    }
+
+
+
+    /* RM TV: daha yığcam başlıq, seçilən CANLI menyusu və kiçik sürət idarəsi */
+    .nav a[href='/canli/'] {
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #d0001b;
+      border-radius: 5px;
+      box-shadow: 0 0 0 3px #d0001b;
+    }
+    .nav a[href='/canli/']::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      flex: 0 0 8px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 7px rgba(255,255,255,.95);
+      animation: rmtv-nav-live-pulse 1.15s ease-in-out infinite;
+    }
+    .nav a[href='/canli/']:hover {
+      color: #fff;
+      background: #b80018;
+      box-shadow: 0 0 0 3px #b80018;
+    }
+    @keyframes rmtv-nav-live-pulse {
+      0%, 100% { opacity: 1; box-shadow: 0 0 7px rgba(255,255,255,.95); }
+      50% { opacity: .35; box-shadow: 0 0 2px rgba(255,255,255,.35); }
+    }
+    .rmtv-ticker-toolbar {
+      width: 116px;
+      height: 27px;
+      gap: 4px;
+      padding: 2px 4px;
+    }
+    .rmtv-ticker-toolbar span#rmtvTickerSpeedValue {
+      min-width: 27px;
+      font-size: 10px;
+    }
+    .rmtv-ticker-toolbar button {
+      flex-basis: 29px;
+      width: 29px;
+      height: 22px;
+      font-size: 17px;
+      line-height: 19px;
+      border-radius: 6px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .nav a[href='/canli/']::before { animation: none; }
+    }
+
+
+    /* Yalnız RM TV CANLI pleyerinin əlavə üslubları */
+    .rmtv-live-monitor { position:relative; overflow:hidden; }
+    .rmtv-live-monitor-inner { position:absolute; inset:0; width:100%; height:100%; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+    .rmtv-live-stage { position:relative; width:100%; height:100%; aspect-ratio:16 / 9; overflow:hidden; background:#000; }
+    .rmtv-live-video { display:block; width:100%; height:100%; object-fit:contain; background:#000; pointer-events:none; -webkit-user-select:none; user-select:none; }
+    .rmtv-live-shield { position:absolute; inset:0; z-index:2; background:transparent; pointer-events:auto; touch-action:pan-y; }
+    .rmtv-live-controls { position:absolute; right:12px; bottom:12px; z-index:10; display:flex; gap:7px; align-items:center; }
+    .rmtv-live-controls button { min-width:42px; min-height:36px; padding:7px 11px; border:1px solid rgba(255,255,255,.45); border-radius:8px; background:rgba(5,17,32,.72); color:#fff; font:600 12px Arial,sans-serif; cursor:pointer; }
+    .rmtv-live-controls button:hover { background:rgba(20,87,145,.92); }
+    .rmtv-live-controls button svg { display:block; width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+    .rmtv-live-brand-overlay { position:absolute; top:14px; left:16px; z-index:5; width:clamp(54px,8vw,92px); height:auto; max-height:64px; object-fit:contain; pointer-events:none; }
+    .rmtv-live-label-overlay { position:absolute; top:17px; right:18px; z-index:5; display:block; color:#fff; font:600 12px/1 Arial,sans-serif; letter-spacing:.6px; text-shadow:0 1px 4px rgba(0,0,0,.85); pointer-events:none; }
+    .rmtv-live-volume-range { width:86px; height:4px; accent-color:#fff; cursor:pointer; }
+    .rmtv-live-extra-button { min-width:36px !important; padding:7px 9px !important; }
+    @media(max-width:650px) {
+      .rmtv-live-screen { padding:10px; }
+      .rmtv-live-controls { right:7px; bottom:7px; gap:5px; }
+      .rmtv-live-controls button { min-width:36px; min-height:34px; padding:6px 8px; }
+      .rmtv-live-volume-range { width:58px; }
+      .rmtv-live-brand-overlay { top:9px; left:10px; width:58px; }
+      .rmtv-live-label-overlay { top:12px; right:11px; font-size:11px; }
+    }
+    .rmtv-live-now { display:none !important; }
+    .rmtv-live-monitor:fullscreen, .rmtv-live-monitor.rmtv-live-expanded { width:100vw; height:100vh; max-width:none; min-height:0; aspect-ratio:auto; border:0; border-radius:0; background:#000; display:flex; align-items:center; justify-content:center; }
+    .rmtv-live-monitor.rmtv-live-expanded { position:fixed; inset:0; z-index:2147483000; }
+    .rmtv-live-monitor:fullscreen .rmtv-live-monitor-inner, .rmtv-live-monitor.rmtv-live-expanded .rmtv-live-monitor-inner { width:100%; height:100%; }
+    .rmtv-live-monitor:fullscreen .rmtv-live-stage, .rmtv-live-monitor.rmtv-live-expanded .rmtv-live-stage { width:min(100vw,177.7778vh); height:min(100vh,56.25vw); max-width:100vw; max-height:100vh; flex:0 0 auto; }
+    .rmtv-live-monitor:fullscreen .rmtv-live-video, .rmtv-live-monitor.rmtv-live-expanded .rmtv-live-video { width:100%; height:100%; object-fit:contain; }
+    .rmtv-live-monitor:fullscreen .rmtv-live-brand-overlay, .rmtv-live-monitor.rmtv-live-expanded .rmtv-live-brand-overlay { top:3%; left:3%; width:clamp(58px,8vw,112px); }
+    .rmtv-live-monitor:fullscreen .rmtv-live-label-overlay, .rmtv-live-monitor.rmtv-live-expanded .rmtv-live-label-overlay { top:4%; right:3%; font-size:14px; }
+    body.rmtv-live-expanded-lock { overflow:hidden !important; }
+
+  
+</style>
+</head>
+<body>
+<header class="header">
+  <a href="/" aria-label="RM TV ana səhifə">
+    <div class="logo">RM<span>TV</span></div>
+    <div class="tagline">NEWS · MEDIA · LIVE</div>
+  </a>
+</header>
+<nav class="nav" aria-label="Əsas menyu">
+  <a href="/">ANA SƏHİFƏ</a>
+  <a href="/category/gundem/">GÜNDƏM</a>
+  <a href="/category/siyaset/">SİYASƏT</a>
+  <a href="/category/dunya/">DÜNYA</a>
+  <a href="/category/iqtisadiyyat/">İQTİSADİYYAT</a>
+  <a href="/category/idman/">İDMAN</a>
+  <a href="/category/video/">VİDEO</a>
+  <a href="/canli/">CANLI</a>
+</nav>
+<div class="breaking" aria-label="RM TV xəbər lenti">
+  <strong>RMTV</strong>
+  <div class="rmtv-ticker-window"><div class="rmtv-ticker-track" id="rmtvTickerTrack"><span class="rmtv-ticker-empty"></span></div></div>
+</div>
+<main class="container" id="main-content">
+  <section id="home-view">
+    <div class="section-heading-row">
+      <div class="section-title" id="listing-title">Son xəbərlər</div>
+      <div class="rmtv-ticker-toolbar" aria-label="Xəbər lentinin sürət idarəsi">
+        <span class="rmtv-ticker-toolbar-title">LENTİN SÜRƏTİ</span>
+        <span id="rmtvTickerSpeedValue" aria-live="polite">2.4×</span>
+        <button type="button" id="rmtvTickerSlower" aria-label="Lenti yavaşlat" title="Lenti yavaşlat">−</button>
+        <button type="button" id="rmtvTickerFaster" aria-label="Lenti sürətləndir" title="Lenti sürətləndir">+</button>
+      </div>
+    </div>
+    <div class="blog-posts" id="rmtv-news-feed"></div>
+  </section>
+  <section id="article-view" hidden></section>
+  <section class="rmtv-live-screen" id="live-view" hidden>
+    <div class="rmtv-live-screen-head">
+      <div class="rmtv-live-brand"><span class="rmtv-live-logo">RM</span><span class="rmtv-live-brand-name">RM TV</span></div>
+      <span class="rmtv-live-badge"><span class="rmtv-live-dot"></span> CANLI</span>
+    </div>
+    <div class="rmtv-live-monitor" id="rmtvLiveMonitor" aria-label="RM TV canlı yayım ekranı">
+      <div class="rmtv-live-monitor-inner" id="rmtvLiveInner"></div>
+    </div>
+  </section>
+  <section class="rmtv-recommendations" id="rmtv-recommendations" aria-label="Daha çox xəbər" hidden>
+    <h2>DAHA ÇOX XƏBƏR</h2>
+    <div class="rmtv-recommendation-list" id="rmtv-recommendation-list"></div>
+    <div class="rmtv-recommendation-bottom-line" aria-hidden="true"></div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="logo">RM<span style="color:white">TV</span></div>
+  <nav class="footer-links" aria-label="Sayt məlumatları">
+    <div class="footer-link-row"><a href="/haqqimizda/">Haqqımızda</a><span class="footer-separator">•</span><a href="/istifade-qaydalari/">İstifadə qaydaları</a><span class="footer-separator">•</span><a href="/muellif-huquqlari/">Müəllif hüquqları</a></div>
+    <div class="footer-link-row"><a href="/reklam/">Reklam</a><span class="footer-separator">•</span><a href="/elaqe/">Əlaqə</a><span class="footer-separator">•</span><a href="/mexfilik/">Məxfilik siyasəti</a></div>
+  </nav>
+  <p>RMTV — Rəqəmsal Media Platforması</p>
+  <p>© RMTV. Bütün hüquqlar qorunur.</p>
+</footer>
+<div class="rmtv-report-choice-overlay" id="reportOverlay" hidden>
+  <div class="rmtv-report-choice" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+    <button class="rmtv-report-choice-close" id="reportClose" aria-label="Bağla">×</button>
+    <div class="rmtv-report-choice-icon">!</div><h3 id="reportTitle">Xəbər barədə şikayət</h3>
+    <p>Şikayəti göndərmək üçün platforma seçin.</p>
+    <button class="rmtv-report-choice-option rmtv-report-choice-whatsapp" id="reportWhatsapp">WhatsApp</button>
+    <button class="rmtv-report-choice-option rmtv-report-choice-gmail" id="reportEmail">E-poçt</button>
+  </div>
+</div>
+<script>
+(() => {
+  'use strict';
+  const $ = (s, root=document) => root.querySelector(s);
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let posts = [], liveConfig = {}, tickerItems = [], tickerSpeed = 2.4, tickerFrame = 0, tickerX = 0, lastTime = 0;
+  const feed = $('#rmtv-news-feed');
+  const currentPath = decodeURI(location.pathname).replace(/\\/+$/, '') || '/';
+  const postUrl = p => '/news/' + encodeURIComponent(p.slug || p.id) + '/';
+  const dateText = value => value ? new Date(value).toLocaleDateString('az-AZ', {year:'numeric',month:'long',day:'numeric'}) : '';
+  function imageOf(p) { return p.image || p.thumbnail || ''; }
+  function cardMarkup(p) {
+    const image = imageOf(p);
+    return `<article class="rmtv-card" data-post-id="${esc(p.id || p.slug)}" data-title="${esc(p.title)}"><a class="rmtv-card-image" href="${postUrl(p)}">${image ? `<img src="${esc(image)}" alt="${esc(p.title)}" loading="lazy">` : ''}</a><div class="rmtv-card-content"><h2 class="post-title"><a href="${postUrl(p)}">${esc(p.title || 'Başlıqsız xəbər')}</a></h2><div class="rmtv-card-meta"><span>${esc(dateText(p.date))}</span>${p.category ? `<span>${esc(p.category)}</span>` : ''}</div><p class="post-body">${esc(p.excerpt || '')}</p><div class="rmtv-reactions"><button type="button" class="rmtv-like" data-action="like"><span>♡</span> Bəyən</button><button type="button" class="rmtv-share" data-action="share"><span>↗</span> Paylaş</button><button type="button" class="rmtv-report" data-action="report"><span>⚑</span> Şikayət</button></div></div></article>`;
+  }
+  function renderList(list, target=feed) {
+    target.innerHTML = '';
+    if (!list.length) { target.innerHTML = '<p class="rmtv-empty-state">Hələlik dərc edilmiş xəbər yoxdur.</p>'; return; }
+    list.forEach((p,i) => {
+      target.insertAdjacentHTML('beforeend', cardMarkup(p));
+      if (i === 2 && liveConfig.adAfterThird && liveConfig.adAfterThird.image) target.insertAdjacentHTML('beforeend', `<a class="rmtv-ad-display" href="${esc(liveConfig.adAfterThird.href || '#')}" target="_blank" rel="noopener"><span class="rmtv-ad-label">REKLAM</span><img src="${esc(liveConfig.adAfterThird.image)}" alt="${esc(liveConfig.adAfterThird.alt || 'RM TV reklam banneri')}"></a>`);
+    });
+  }
+  function renderArticle(p) {
+    $('#home-view').hidden = true; $('#live-view').hidden = true;
+    const view = $('#article-view'); view.hidden = false;
+    const image = imageOf(p);
+    view.innerHTML = `<article class="post-outer"><div class="post-title"><h1>${esc(p.title)}</h1></div><div class="rmtv-card-meta"><span>${esc(dateText(p.date))}</span>${p.category ? `<span>${esc(p.category)}</span>` : ''}</div>${image ? `<img class="article-feature-image" src="${esc(image)}" alt="${esc(p.title)}">` : ''}<div class="post-body entry-content">${p.bodyHtml || `<p>${esc(p.body || p.excerpt || '')}</p>`}${p.audio ? `<div class="rmtv-audio-player"><audio controls preload="metadata" src="${esc(p.audio)}"></audio></div>` : ''}</div><div class="rmtv-reactions"><button type="button" class="rmtv-like" data-action="like"><span>♡</span> Bəyən</button><button type="button" class="rmtv-share" data-action="share"><span>↗</span> Paylaş</button><button type="button" class="rmtv-report" data-action="report"><span>⚑</span> Şikayət</button></div></article>`;
+    $('#rmtv-recommendations').hidden = false;
+    const related = posts.filter(x => x.id !== p.id && (x.category === p.category || !p.category)).slice(0,4);
+    $('#rmtv-recommendation-list').innerHTML = related.map(x => `<a href="${postUrl(x)}">${esc(x.title)}</a>`).join('');
+    document.title = (p.title || 'Xəbər') + ' | RM TV';
+  }
+  function renderLive() {
+    $('#home-view').hidden = true; $('#article-view').hidden = true; $('#live-view').hidden = false;
+    const inner = $('#rmtvLiveInner');
+    if (liveConfig.embedUrl) inner.innerHTML = `<iframe src="${esc(liveConfig.embedUrl)}" title="RM TV canlı yayım" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen style="width:100%;height:100%;border:0"></iframe>`;
+    else if (liveConfig.videoUrl) inner.innerHTML = `<video class="rmtv-live-video" src="${esc(liveConfig.videoUrl)}" controls autoplay playsinline></video>`;
+    else inner.innerHTML = '<div class="rmtv-live-stage" style="display:grid;place-items:center;color:#8fa9c6">Canlı yayım hazırda aktiv deyil.</div>';
+  }
+  function renderTicker() {
+    const track = $('#rmtvTickerTrack'); track.innerHTML = '';
+    const items = tickerItems.length ? tickerItems : posts.slice(0,10).map(p => p.title);
+    if (!items.length) { track.innerHTML = '<span class="rmtv-ticker-empty">RM TV — Son xəbərlər</span>'; return; }
+    [...items,...items].forEach(t => { const span=document.createElement('span'); span.className='rmtv-ticker-item'; span.textContent=t; track.appendChild(span); });
+    tickerX = 0; track.style.transform = 'translateX(0)';
+  }
+  function animateTicker(ts) {
+    if (!lastTime) lastTime=ts;
+    const delta=Math.min(50,ts-lastTime); lastTime=ts;
+    const track=$('#rmtvTickerTrack');
+    if (track && track.scrollWidth > track.parentElement.clientWidth) {
+      tickerX -= tickerSpeed * delta / 16.67;
+      const half=track.scrollWidth/2; if (Math.abs(tickerX)>=half) tickerX=0;
+      track.style.transform=`translateX(${tickerX}px)`;
+    }
+    tickerFrame=requestAnimationFrame(animateTicker);
+  }
+  function updateSpeed() { $('#rmtvTickerSpeedValue').textContent=tickerSpeed.toFixed(1)+'×'; }
+  $('#rmtvTickerSlower').addEventListener('click',()=>{tickerSpeed=Math.max(.5,+(tickerSpeed-.3).toFixed(1));updateSpeed();});
+  $('#rmtvTickerFaster').addEventListener('click',()=>{tickerSpeed=Math.min(6,+(tickerSpeed+.3).toFixed(1));updateSpeed();});
+  const overlay=$('#reportOverlay'); let reportTitle='';
+  $('#reportClose').addEventListener('click',()=>overlay.hidden=true);
+  $('#reportWhatsapp').addEventListener('click',()=>{const msg=encodeURIComponent('RM TV xəbər barədə şikayət: '+reportTitle);window.open('https://wa.me/?text='+msg,'_blank','noopener');overlay.hidden=true;});
+  $('#reportEmail').addEventListener('click',()=>{location.href='mailto:sual@rmtv.az?subject='+encodeURIComponent('Xəbər barədə şikayət')+'&body='+encodeURIComponent(reportTitle);overlay.hidden=true;});
+  document.addEventListener('click', async e => {
+    const btn=e.target.closest('[data-action]'); if(!btn) return;
+    const card=btn.closest('[data-post-id]'); const id=card?.dataset.postId || '';
+    const title=card?.dataset.title || document.querySelector('#article-view h1')?.textContent || '';
+    if(btn.dataset.action==='like') {
+      const key='rmtv-like-'+id; const selected=localStorage.getItem(key)==='1';
+      localStorage.setItem(key,selected?'0':'1'); btn.classList.toggle('is-selected',!selected); btn.innerHTML=(!selected?'♥':'♡')+' '+ 'Bəyən';
+    } else if(btn.dataset.action==='share') {
+      const url=location.href;
+      if(navigator.share) { try { await navigator.share({title,url}); } catch(_) {} }
+      else if(navigator.clipboard) { try { await navigator.clipboard.writeText(url); btn.textContent='Link köçürüldü'; } catch(_) { prompt('Linki köçürün:',url); } }
+      else prompt('Linki köçürün:',url);
+    } else if(btn.dataset.action==='report') { reportTitle=title; overlay.hidden=false; }
+  });
+  async function boot() {
+    try { const [pRes,lRes]=await Promise.all([fetch('./data/posts.json'),fetch('./data/live.json')]); posts=await pRes.json(); liveConfig=await lRes.json(); }
+    catch(err) { console.error('RM TV data faylları oxunmadı:',err); posts=[]; liveConfig={}; }
+    tickerItems=liveConfig.ticker || [];
+    const match=posts.find(p=>('/news/'+encodeURIComponent(p.slug||p.id)).replace(/\\/+$/,'')===currentPath);
+    if(currentPath==='/canli') renderLive();
+    else if(match) renderArticle(match);
+    else {
+      const categoryMatch=currentPath.match(/^\\/category\\/([^/]+)/);
+      const selected=categoryMatch ? posts.filter(p=>(p.categorySlug||'').toLowerCase()===categoryMatch[1].toLowerCase()) : posts;
+      $('#listing-title').textContent=categoryMatch ? (selected[0]?.category || 'Kateqoriya') : 'Son xəbərlər';
+      renderList(selected);
+    }
+    renderTicker(); updateSpeed(); cancelAnimationFrame(tickerFrame); tickerFrame=requestAnimationFrame(animateTicker);
+  }
+  boot();
+})();
+</script>
+</body>
+</html>
